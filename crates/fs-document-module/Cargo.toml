@@ -1,0 +1,19 @@
+[package]
+name = "fs-document-module"
+description = "The document module: the commands and the text rules of the kind Document (CreativeWork -> Document -> Page)"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[lib]
+name = "fs_document_module"
+
+[dependencies]
+fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
