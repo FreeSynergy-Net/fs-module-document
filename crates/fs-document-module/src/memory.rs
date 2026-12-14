@@ -4,6 +4,8 @@
 
 use std::sync::Mutex;
 
+use async_trait::async_trait;
+
 use fs_kernel_types::Utc;
 
 use crate::{
@@ -37,8 +39,9 @@ impl MemoryDocuments {
     }
 }
 
+#[async_trait]
 impl Documents for MemoryDocuments {
-    fn create(
+    async fn create(
         &self,
         name: DocumentName,
         text: DocumentText,
@@ -57,7 +60,7 @@ impl Documents for MemoryDocuments {
         Ok(document)
     }
 
-    fn get(&self, id: &DocumentId) -> Result<Document, StoreProblem> {
+    async fn get(&self, id: &DocumentId) -> Result<Document, StoreProblem> {
         self.lock()
             .all
             .iter()
@@ -66,9 +69,9 @@ impl Documents for MemoryDocuments {
             .ok_or_else(|| StoreProblem::NotFound(id.clone()))
     }
 
-    fn list(&self, page: PageRequest) -> DocumentPage {
+    async fn list(&self, page: PageRequest) -> Result<DocumentPage, StoreProblem> {
         let inner = self.lock();
-        DocumentPage {
+        Ok(DocumentPage {
             items: inner
                 .all
                 .iter()
@@ -77,10 +80,10 @@ impl Documents for MemoryDocuments {
                 .cloned()
                 .collect(),
             total: inner.all.len(),
-        }
+        })
     }
 
-    fn edit(
+    async fn edit(
         &self,
         id: &DocumentId,
         expect: Revision,

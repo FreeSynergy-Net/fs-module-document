@@ -17,6 +17,24 @@ pub struct Document {
 }
 
 impl Document {
+    /// A document as a store read it back. Only a store makes one: what it kept was checked when it was written.
+    #[must_use]
+    pub fn kept(
+        id: DocumentId,
+        name: DocumentName,
+        text: DocumentText,
+        revision: Revision,
+        updated: Utc,
+    ) -> Self {
+        Self {
+            id,
+            name,
+            text,
+            revision,
+            updated,
+        }
+    }
+
     /// The identity.
     #[must_use]
     pub fn id(&self) -> &DocumentId {

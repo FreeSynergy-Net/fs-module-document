@@ -1,0 +1,37 @@
+[
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Document",
+    "map": {
+      "items": "Document",
+      "label": "name",
+      "columns": [
+        "media-type",
+        "updated"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "media-type": "text",
+      "updated": "time"
+    }
+  },
+  {
+    "name": "single-record",
+    "version": "1.2.0",
+    "type": "Document",
+    "map": {
+      "item": "Document",
+      "label": "name",
+      "content": "content",
+      "media-type": "media-type",
+      "edit": "document.edit"
+    },
+    "fields": {
+      "name": "text",
+      "content": "text",
+      "media-type": "text"
+    }
+  }
+]

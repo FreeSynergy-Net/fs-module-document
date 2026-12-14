@@ -1,8 +1,9 @@
 //! The port of the documents: what the module needs from a store, and nothing about where the documents live.
 //!
-//! Pattern: Repository - one trait; the object-model store comes later behind it, the memory store is the first and the test one.
+//! Pattern: Repository - one async trait; the object-model store (`fs-document-store`) and the memory store both stand behind it.
 //! There is no delete: a delete without the generic trash would lose data (it arrives with the shared handler pair).
 
+use async_trait::async_trait;
 use fs_kernel_types::Utc;
 
 use crate::{Document, DocumentId, DocumentName, DocumentText, Revision, StoreProblem};
@@ -26,12 +27,14 @@ pub struct DocumentPage {
 }
 
 /// The store of documents. Every call is one unit: it happens whole or not at all.
-pub trait Documents {
-    /// Makes a document; its revision is the first.
+#[async_trait]
+pub trait Documents: Send + Sync {
+    /// Makes a document; its revision is the first. `at` is when the caller says it happened; a store that keeps its own clock
+    /// (the object store) stamps its own time and takes `at` for nothing else.
     ///
     /// # Errors
     /// What the store cannot take.
-    fn create(
+    async fn create(
         &self,
         name: DocumentName,
         text: DocumentText,
@@ -42,16 +45,19 @@ pub trait Documents {
     ///
     /// # Errors
     /// [`StoreProblem::NotFound`].
-    fn get(&self, id: &DocumentId) -> Result<Document, StoreProblem>;
+    async fn get(&self, id: &DocumentId) -> Result<Document, StoreProblem>;
 
     /// A page of documents.
-    fn list(&self, page: PageRequest) -> DocumentPage;
+    ///
+    /// # Errors
+    /// What the store cannot read.
+    async fn list(&self, page: PageRequest) -> Result<DocumentPage, StoreProblem>;
 
     /// Replaces the text of a document if it is still at the revision `expect`.
     ///
     /// # Errors
     /// [`StoreProblem::NotFound`], or [`StoreProblem::Conflict`] with the revision now (nothing is changed).
-    fn edit(
+    async fn edit(
         &self,
         id: &DocumentId,
         expect: Revision,

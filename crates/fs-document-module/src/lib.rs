@@ -11,6 +11,8 @@
 mod commands;
 mod content;
 mod document;
+#[cfg(feature = "conformance")]
+pub mod kit;
 mod memory;
 mod names;
 mod problem;

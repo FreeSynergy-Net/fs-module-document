@@ -26,6 +26,8 @@ pub enum StoreProblem {
     },
     /// The text is refused.
     Content(ContentProblem),
+    /// The store itself failed (its backend); nothing was changed. The text says why, for people and the log.
+    Unavailable(String),
 }
 
 impl From<ContentProblem> for StoreProblem {
@@ -44,6 +46,7 @@ impl fmt::Display for StoreProblem {
             Self::NameEmpty => f.write_str("the name is empty"),
             Self::NameTooLong { max } => write!(f, "the name is longer than {max} characters"),
             Self::Content(why) => write!(f, "{why}"),
+            Self::Unavailable(why) => write!(f, "the store failed: {why}"),
         }
     }
 }

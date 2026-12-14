@@ -1,0 +1,23 @@
+# Words of the document module (Unicode MessageFormat 2). One entry per label of catalog/commands.json.
+# Source of truth; `fs-release pack-texts` packs it.
+document = Document
+document.name = Name
+document.media-type = Media type
+document.content = Text
+document.updated = Changed
+document.cmd.list = List documents
+document.cmd.get = Open document
+document.cmd.create = New document
+document.cmd.edit = Edit document
+document.group.basic = Document
+document.group.text = Text
+document.param.id = Document
+document.param.cursor = Next page
+document.param.limit = How many
+document.hint.id = The id of the document
+document.hint.cursor = The cursor the page before gave
+document.hint.limit = At most this many documents on the page
+document.hint.name = What the document is called
+document.hint.media-type = How the text is written: text/markdown (CommonMark) or text/plain
+document.hint.content = The text of the document
+document.hint.edit-content = The new text of the document; it replaces the old one

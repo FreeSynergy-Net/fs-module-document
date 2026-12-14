@@ -25,13 +25,25 @@ impl ShownTypes {
     /// A list of media types given as text.
     ///
     /// # Errors
-    /// [`ContentProblem::BadMediaType`] for the first entry that is none.
+    /// [`ContentProblem::BadMediaType`] for the first entry that is none; [`ContentProblem::NotShown`] for an empty list (a module shows at least one type).
     pub fn of(types: &[&str]) -> Result<Self, ContentProblem> {
         types
             .iter()
             .map(|t| MediaTypeName::parse(t).map_err(ContentProblem::BadMediaType))
             .collect::<Result<Vec<_>, _>>()
-            .map(Self)
+            .and_then(|list| {
+                if list.is_empty() {
+                    Err(ContentProblem::NotShown(String::new()))
+                } else {
+                    Ok(Self(list))
+                }
+            })
+    }
+
+    /// The type a new document gets when none is named: the first of the list.
+    #[must_use]
+    pub fn first(&self) -> &MediaTypeName {
+        &self.0[0]
     }
 
     fn shows(&self, media: &MediaTypeName) -> bool {
@@ -86,6 +98,12 @@ impl DocumentText {
             media,
             body: body.to_owned(),
         })
+    }
+
+    /// A text as a store read it back: it met the rules when it was written, and a rule lowered since does not lock it out.
+    #[must_use]
+    pub fn kept(media: MediaTypeName, body: String) -> Self {
+        Self { media, body }
     }
 
     /// The media type, canonical (lower case).

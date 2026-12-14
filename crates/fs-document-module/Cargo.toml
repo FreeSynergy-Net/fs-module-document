@@ -12,8 +12,20 @@ publish = ["freesynergy"]
 [lib]
 name = "fs_document_module"
 
+[features]
+# The rows every store of the port must pass (`kit::run`), for the crates that implement `Documents`.
+conformance = []
+
 [dependencies]
+async-trait = "0.1"
 fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[[test]]
+name = "store"
+required-features = ["conformance"]

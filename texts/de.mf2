@@ -1,0 +1,23 @@
+# Worte des Dokument-Moduls (Unicode MessageFormat 2). Ein Eintrag je Beschriftung von catalog/commands.json.
+# Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+document = Dokument
+document.name = Name
+document.media-type = Medientyp
+document.content = Text
+document.updated = Geaendert
+document.cmd.list = Dokumente auflisten
+document.cmd.get = Dokument oeffnen
+document.cmd.create = Neues Dokument
+document.cmd.edit = Dokument bearbeiten
+document.group.basic = Dokument
+document.group.text = Text
+document.param.id = Dokument
+document.param.cursor = Naechste Seite
+document.param.limit = Wie viele
+document.hint.id = Die Id des Dokuments
+document.hint.cursor = Der Cursor, den die Seite davor gab
+document.hint.limit = Hoechstens so viele Dokumente auf der Seite
+document.hint.name = Wie das Dokument heisst
+document.hint.media-type = Wie der Text geschrieben ist: text/markdown (CommonMark) oder text/plain
+document.hint.content = Der Text des Dokuments
+document.hint.edit-content = Der neue Text des Dokuments; er ersetzt den alten
