@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/fs-document-module"]
+
+[workspace.package]
+version = "0.0.1"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-module-document"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.89"
+
+# DEV-ONLY (CLAUDE.md 4b): the base kinds CreativeWork, Document and Page (MV-2) are on the main of fs-kernel-types but not tagged
+# (0.1.12 later). The patch points at the landed head by git rev. This block MUST go before any release; then take the registry version.
+[patch."https://github.com/FreeSynergy-Net/fs-crates"]
+fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "8f25e487b0a0b5b51759bdea99f6e4cbebe6a395" }
