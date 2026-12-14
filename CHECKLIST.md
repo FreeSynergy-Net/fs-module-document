@@ -9,7 +9,7 @@
 - [ ] Page (wiki) with parent and order: after the first slice.
 - [ ] The release workflow is added with the service (no binary yet).
 - [ ] Handler objects (`Handled`/`Parts`, as the setting service) instead of the `match` over the four command keys in `apply`.
-- [ ] Capability keys `document.list/get/create/edit` and a `documents` topic in fs-kernel-interfaces `data/capabilities.txt` (the host refuses unknown keys); then check `is_known` in the catalog test.
+- [x] (14.12.2026) Capability keys `document.list/get/create/edit` and the topic `document` landed in fs-kernel-interfaces next/0.7.0 (0ac2e94, test 7d0cb01); still open: check `is_known` in the catalog test once this repo pins that head.
 - [ ] The module-conformance suite of fs-kernel-module against the service; mutation tests and AI-seat rows before V1.
 - [ ] Change feed: `changes` is empty and revert answers `not-revertible` (level 1); with delete/restore/purge.
 - [ ] The object store stamps its own clock; the caller's `at` is unused there: settle in the port.
