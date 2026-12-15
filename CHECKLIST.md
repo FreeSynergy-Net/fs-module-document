@@ -14,5 +14,6 @@
 - [ ] The module-conformance suite of fs-kernel-module against the service; mutation tests and AI-seat rows before V1.
 - [ ] Change feed: `changes` is empty and revert answers `not-revertible` (level 1); with delete/restore/purge.
 - [ ] The object store stamps its own clock; the caller's `at` is unused there: settle in the port.
+- [ ] 15.12. fs-objects: this repo still asks `fs-objects` 0.2 (store and service crates); the current line is 0.3 (served by the registry): move with the next change here, together with `fs-kernel-types` 0.1.13 from the registry (new names) in place of the dev patch pins.
 
 Prepared with the help of an AI assistant (Claude).
