@@ -17,4 +17,4 @@
 - [ ] 15.12. fs-objects: this repo still asks `fs-objects` 0.2 (store and service crates); the current line is 0.3 (served by the registry): move with the next change here, together with `fs-kernel-types` 0.1.13 from the registry (new names) in place of the dev patch pins.
 
 Prepared with the help of an AI assistant (Claude).
-- [ ] Drop the person DEV patch (fs-module-person 48b3f64e) in the workspace `Cargo.toml` at the person 0.7.0 tag (fs-person-service 0.7.0 served; tag from C2).
+- [x] Drop the person DEV patch (fs-module-person 48b3f64e) in the workspace `Cargo.toml` at the person 0.7.0 tag (fs-person-service 0.7.0 served; tag from C2). (2026-12-15)
