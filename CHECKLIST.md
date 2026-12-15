@@ -18,3 +18,4 @@
 
 Prepared with the help of an AI assistant (Claude).
 - [x] Drop the person DEV patch (fs-module-person 48b3f64e) in the workspace `Cargo.toml` at the person 0.7.0 tag (fs-person-service 0.7.0 served; tag from C2). (2026-12-15)
+- [ ] FULL review and mutation tests of fs-document-module, fs-document-store and fs-document-service before V1.
