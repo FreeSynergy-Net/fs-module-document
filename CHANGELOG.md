@@ -4,5 +4,6 @@ Version = tag.
 
 ## Unreleased
 
+- Pin-only wave to fs-kernel-rpc 0.7.0: fs-rpc, fs-kernel-rights, fs-kernel-service-shell 0.7.0, fs-kernel-types 0.1.13, rust-version 1.95; the rpc, interfaces and types dev patches are dropped (served); one DEV patch stays for fs-person-service (fs-module-person 48b3f64e). No code change was needed. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice D1b-1: the port `Documents` (create, get, list, edit with the expected revision; a stale edit is a conflict that names the revision now) and the memory store `MemoryDocuments`; named values `DocumentId`, `DocumentName`, `Revision`. No delete. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice D1a: the crate `fs-document-module` (command keys and the text rules of the kind Document), development patch to fs-kernel-types main 8f25e487 (MV-2). Written with the help of Claude Sonnet 5.5 (Anthropic).
