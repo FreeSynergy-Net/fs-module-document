@@ -7,7 +7,7 @@
 - [ ] Versions and trash are generic handlers for every kind, not part of this module (wait for that cut).
 - [ ] Settings profile: the shown media types and the length limit are read from the settings of the module instead of the defaults of this crate.
 - [ ] Page (wiki) with parent and order: after the first slice.
-- [ ] The release workflow is added with the service (no binary yet).
+- [ ] Release caller (`.github/workflows/release.yml`, Windows build and smoke test), `metainfo.xml`, `catalog/settings.toml`: the module package (0.0.2 card; written 2026-12-16 on branch `unreviewed/release-caller`, tick when landed and the first release run is green).
 - [ ] Handler objects (`Handled`/`Parts`, as the setting service) instead of the `match` over the four command keys in `apply`.
 - [x] (14.12.2026) Capability keys `document.list/get/create/edit` and the topic `document` landed in fs-kernel-interfaces next/0.7.0 (0ac2e94, test 7d0cb01).
 - [ ] Check `is_known` for the document keys in the catalog test once this repo pins that interfaces head.
