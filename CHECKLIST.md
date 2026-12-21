@@ -19,3 +19,24 @@
 Prepared with the help of an AI assistant (Claude).
 - [x] Drop the person DEV patch (fs-module-person 48b3f64e) in the workspace `Cargo.toml` at the person 0.7.0 tag (fs-person-service 0.7.0 served; tag from C2). (2026-12-15)
 - [ ] FULL review and mutation tests of fs-document-module, fs-document-store and fs-document-service before V1.
+- [ ] 21.12. Check whether v0.0.1 is in the package channel · Released by CI as rpm and msi (pre-release); not yet checked
+- [ ] 21.12. Document deletion, restore and purge · delete as an append in the object log, restore through the change-revert, purge through history retention with retention as settings-profile data; after the 0.7.0 tag
+- [ ] 21.12. Document edit with expected revision · Edit takes the expected revision; a stale revision answers 409 with the current revision; list and get return the revision
+- [ ] 21.12. Document module default branch · the repository default branch switch to main is a user step
+- [ ] 21.12. Document module limits and settings profile · limits standard as settings-profile data
+- [ ] 21.12. Document module recipe, pins and rpc 0.7.0 · pin-rpc-070 content in branch; waits for the person release and the pin commit (started)
+- [ ] 21.12. Document module slice D1a on a branch · First work (slice D1a) is on a branch of the repo; the branch is not landed (started)
+- [ ] 21.12. Document module tests and check · a document checklist card with a row, one test run at module end
+- [ ] 21.12. Document scope first slice · First slice: list, get, create and edit, delete as the log's delete; level-two changes and revert later; check the 0.7.0 line first
+- [ ] 21.12. Document store and module core adapter (D1b-2) · store over the object log, module core adapter, catalog, forms; list, open and edit first; no delete in this slice (started)
+- [ ] 21.12. Document versions and trash on the object store · Versions come from the object activity log and the change contract; trash is a soft delete in that log restored by revert, purged by retention; the document module stores through the object store with no own revision record (decision needed)
+- [ ] 21.12. Documents technical plan review: no (MUST changes) · The review of the documents plan said no; two small must-changes, text only
+- [ ] 21.12. Duplicate of the texts library (bug) · The document library is 118 of 155 files identical to the texts library; only the name and two clippy rewrites differ; no tag and no release; the name is a working name
+- [ ] 21.12. README out of date · Still says slices D1a and D1b-1
+- [ ] 21.12. Release workflow with the service · The release workflow is added with the service; no binary yet
+- [ ] 21.12. Remove the development patch block · The development patch block in the workspace manifest goes away once the types library 0.1.12 (creative work, document, page, media type) is published
+- [ ] 21.12. Service, catalog and packaging for the document module · The service with its rows list and editor form, catalog files, release workflow and packaging as a module
+- [ ] 21.12. Small cards from the text and objects review · MT-2 comments say v0.0.9 (own.rs:104, tables_more.rs:95); a blank line before "## 0.2.1" in fs-kernel-objects CHANGELOG; kb19_ensure_without_program_file fails locally in fs-settings-rpc; dead_code never in fs-actor-kinds (clippy fails locally)
+- [ ] 21.12. Versions and trash as generic handlers · Versions and trash are generic handlers for every kind, not part of this module; waits for that cut (decision needed)
+- [ ] 21.12. Wiki page with parent and order · Wiki pages with parent and order; after the first slice
+- [ ] 21.12. Word-processing file formats through adapters · Read OpenDocument Text (ODT), Word (DOCX) and old Word (DOC) through the wordcraft adapters behind our format kinds; our CommonMark library stays
