@@ -40,3 +40,6 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Versions and trash as generic handlers · Versions and trash are generic handlers for every kind, not part of this module; waits for that cut (decision needed)
 - [ ] 21.12. Wiki page with parent and order · Wiki pages with parent and order; after the first slice
 - [ ] 21.12. Word-processing file formats through adapters · Read OpenDocument Text (ODT), Word (DOCX) and old Word (DOC) through the wordcraft adapters behind our format kinds; our CommonMark library stays
+- [ ] 21.12. Verify host features before the document slice · command with input, open row as document, and form document must be checked
+- [ ] 21.12. Name conflict: text module called fs-module-document or fs-module-text · the repo list shows fs-module-document while the preferred name is fs-module-text (decision needed)
+- [ ] 21.12. Document library fs-document (replacing the old texts crate) · main is set and CI green but the push is still open; review items S1 to S4, S7, S9 to S11 open; English technical text before release; no tag or release until main has a first review and green CI (started)
