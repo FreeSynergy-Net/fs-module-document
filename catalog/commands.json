@@ -12,6 +12,13 @@
       "at_least": "0.7.0"
     }
   ],
+  "kinds": [
+    {
+      "kind": "document",
+      "object": "Document",
+      "sets": []
+    }
+  ],
   "commands": [
     {
       "capability": "document.list",
