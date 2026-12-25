@@ -21,3 +21,7 @@ document.hint.name = Wie das Dokument heisst
 document.hint.media-type = Wie der Text geschrieben ist: text/markdown (CommonMark) oder text/plain
 document.hint.content = Der Text des Dokuments
 document.hint.edit-content = Der neue Text des Dokuments; er ersetzt den alten
+document.document = Dokument
+document.author = Autor
+document.labels = Schlagworte
+document.ask.delete = Dieses Dokument löschen? Es kommt in den Papierkorb.

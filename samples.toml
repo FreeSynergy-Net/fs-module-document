@@ -1,0 +1,77 @@
+# Sample documents for the module `document` (the type of fs-writers). EVERYTHING here is fictional. Import data, TOML (CLAUDE.md section 8).
+# The fixed source id of this set: the programs point to it, they ship no copy of their own. Content is CommonMark.
+source = "document.sample"
+people = ["ann"]
+
+[[documents]]
+id = "document-welcome"
+name = { en = "Welcome", de = "Willkommen" }
+author = "ann"
+mediaType = "text/markdown"
+content = { en = """# Welcome
+
+This is a sample document. It is written in **CommonMark**: headings, *emphasis*, lists and [links](https://example.org).
+
+- Open it to read it in the editor.
+- Change it to see the revision move on.
+""", de = """# Willkommen
+
+Das ist ein Beispieldokument. Es ist in **CommonMark** geschrieben: Überschriften, *Hervorhebung*, Listen und [Links](https://example.org).
+
+- Öffne es, um es im Editor zu lesen.
+- Ändere es, dann geht die Revision weiter.
+""" }
+
+[[documents]]
+id = "document-shopping-list"
+name = { en = "Shopping list", de = "Einkaufsliste" }
+author = "ann"
+mediaType = "text/markdown"
+labels = ["home"]
+content = { en = """## Shopping list
+
+1. Bread
+2. Apples
+3. Tea
+
+> Buy the apples last, they bruise.
+""", de = """## Einkaufsliste
+
+1. Brot
+2. Äpfel
+3. Tee
+
+> Die Äpfel zuletzt kaufen, sie bekommen sonst Druckstellen.
+""" }
+
+[[documents]]
+id = "document-meeting-notes"
+name = { en = "Meeting notes", de = "Besprechungsnotizen" }
+author = "ann"
+mediaType = "text/markdown"
+labels = ["notes", "work"]
+content = { en = """# Meeting notes
+
+**Decided**
+
+- The next meeting is on Monday.
+- The notes are kept in this document.
+
+`code` and fenced blocks work too:
+
+```
+nothing to run here
+```
+""", de = """# Besprechungsnotizen
+
+**Beschlossen**
+
+- Die nächste Besprechung ist am Montag.
+- Die Notizen stehen in diesem Dokument.
+
+`Code` und eingezäunte Blöcke gehen auch:
+
+```
+hier läuft nichts
+```
+""" }

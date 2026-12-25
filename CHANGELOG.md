@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- (written with AI help, Claude Sonnet 5.5) The module is data only: the sheet `commands.toml` (kind `documents`, record `Writing`), `samples.toml` and the texts. The old library crates (`fs-document-module`, `fs-document-service`, `fs-document-store`), the hand-written `catalog/commands.json`, the Cargo files and the Rust gates are removed in the same head (the catalog is made from the sheet by `fs-blueprint commands`); the object host serves the module.
+
 ## 0.0.1 - 15.12.2026
 
 Working version, only lightly tested, may change.

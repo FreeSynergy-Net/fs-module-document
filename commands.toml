@@ -1,0 +1,46 @@
+# Source of the Document module's catalog (`fs-blueprint commands`): the Document kind as DATA on the object layer (the type of fs-writers).
+# DRAFT, sheet only (26.12.2026, AI help: Claude Sonnet 5.5): modelled on the sheet of the Task module; no Rust, no old crate: the object host
+# serves it, the program fs-writers shows it. Content is CommonMark; the author is the person who made the document.
+# The RECORD is the object `Writing` (name, content, author, labels, mediaType); the kind `Document` of the crate fs-object-document is the TEXT only
+# (CommonMark, Sensitive, owner, no AI, 16 MiB). The field `content` takes that kind (`of = "document"`) as soon as the sheet format can type a field
+# by a kind; until then it is a multilineText and the module's own length limit applies (card in CHECKLIST.md).
+# DECLARES NO NATIVES: declared = handled by the host's record words (create, update, delete) plus the generic sets below.
+module = "document"
+contract = "document"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["documents"]
+commands = []
+# The host that serves this sheet (as the sheet of the Task module; the exact range is settled with the host owner)
+host = ">= 0.4"
+# The rights rule of the whole sheet: a document belongs to its owner alone until a `sees` key says more.
+rights = "owner-only"
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.7.0" }]
+
+[[kinds]]
+kind = "documents"
+ai_access = "no"
+# who sees a document: its author (the owner always sees, host rule)
+sees = { via = "author" }
+object = "Writing"
+forms = ["documents@1.0.0"]
+names = "name"
+label = "document.document"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+# delete is the person's act and needs the revision the person saw (tighten-only); create and update are the person's own too
+words = [
+  { word = "create", human_only = true },
+  { word = "update", human_only = true },
+  { word = "delete", human_only = true, expect = "required", ask = "document.ask.delete" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "document.name" },
+  # CommonMark text; the length limit is the setting `document.max-length` of the module (card)
+  { name = "content", basic = "multilineText", label = "document.content" },
+  # the format of `content`; today only CommonMark
+  { name = "mediaType", basic = "mediaType", read_only = true, label = "document.media-type" },
+  # the person who made it: set by the host from the stamp, never by an update
+  { name = "author", basic = "reference", target = "Person", read_only = true, label = "document.author" },
+  { name = "labels", basic = "text", multiple = true, label = "document.labels" },
+]
