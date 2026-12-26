@@ -36,7 +36,7 @@ words = [
 ]
 field = [
   { name = "name", basic = "text", required = true, label = "document.name" },
-  # CommonMark text; the length limit is the setting `document.max-length` of the module (card)
+  # CommonMark text; the length limit is a setting of the module that does not exist yet (card in CHECKLIST.md)
   { name = "content", basic = "multilineText", label = "document.content" },
   # the format of `content`; today only CommonMark
   { name = "mediaType", basic = "mediaType", read_only = true, label = "document.media-type" },
