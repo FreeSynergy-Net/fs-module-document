@@ -49,4 +49,4 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 26.12. The field `content` takes the kind `document` of the crate fs-object-document (`of = "document"`, marking Sensitive, no AI, no control characters) as soon as the sheet format and the blueprint can type a field by a kind; today it is a multilineText (question to the owner of the sheet format).
 - [ ] 26.12. The old crates (fs-document-module, fs-document-service, fs-document-store), the hand-written `catalog/commands.json` (removed in this head: the catalog is made from `commands.toml`) and the unused old label texts (`document.cmd.*`, `document.group.*`, `document.param.*`, `document.hint.*`) leave in the same wave; the object host serves the sheet, so no service code stays here.
 - [ ] 26.12. Delete and restore are the generic trash words of the sheet (`records.trash`); the old line 'not-revertible' goes with the old service.
-
+- [ ] 26.12. CHANGELOG: the section `## Unreleased` becomes `## 0.1.0` (the tag version) at the release; the release caller is the sheet-module caller (no binaries, noarch package from `commands.toml`, `name: document`).
