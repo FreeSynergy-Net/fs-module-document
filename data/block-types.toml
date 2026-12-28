@@ -1,0 +1,29 @@
+# The block types of a document (data that grows: a new entry is a new type, no code). One row per type; the choices of the field `type` of the kind
+# Block are generated from here (the same step as the roles of the movie module; until then the list in commands.toml must agree). The per-type
+# field rules are RULES of the type, not free fields: a field named `required` must be present, one not named in `fields` is refused.
+[[type]]
+name = "paragraph"
+text = "required"
+fields = []
+
+[[type]]
+name = "heading"
+text = "required"
+fields = ["level"]
+required = ["level"]
+level = { min = 1, max = 6 }
+
+[[type]]
+name = "quote"
+text = "required"
+fields = []
+
+[[type]]
+name = "code"
+text = "required"
+fields = ["language"]
+
+[[type]]
+name = "rule"
+text = "forbidden"
+fields = []

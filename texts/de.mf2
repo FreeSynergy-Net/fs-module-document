@@ -2,8 +2,6 @@
 # Quelle der Wahrheit; `fs-release pack-texts` packt sie.
 document = Dokument
 document.name = Name
-document.media-type = Medientyp
-document.content = Text
 document.updated = Geaendert
 document.cmd.list = Dokumente auflisten
 document.cmd.get = Dokument oeffnen
@@ -25,3 +23,9 @@ document.document = Dokument
 document.author = Autor
 document.labels = Schlagworte
 document.ask.delete = Dieses Dokument löschen? Es kommt in den Papierkorb.
+document.blocks = Blöcke
+document.block = Block
+document.block.type = Art des Blocks
+document.block.level = Überschriftsebene
+document.block.language = Sprache des Codes
+document.block.text = Text

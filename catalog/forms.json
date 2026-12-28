@@ -7,13 +7,11 @@
       "items": "Document",
       "label": "name",
       "columns": [
-        "media-type",
         "updated"
       ]
     },
     "fields": {
       "name": "text",
-      "media-type": "text",
       "updated": "time"
     }
   },
@@ -23,15 +21,30 @@
     "type": "Document",
     "map": {
       "item": "Document",
-      "label": "name",
-      "content": "content",
-      "media-type": "media-type",
-      "edit": "document.edit"
+      "label": "name"
     },
     "fields": {
-      "name": "text",
-      "content": "text",
-      "media-type": "text"
-    }
+      "name": "text"
+    },
+    "note": "the blocks of the document are the rows form of the owned kind Block (scope `blocks:<document id>`), as the credits of a movie"
+  },
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Block",
+    "map": {
+      "items": "Block",
+      "label": "type",
+      "columns": [
+        "level",
+        "language"
+      ]
+    },
+    "fields": {
+      "type": "text",
+      "level": "text",
+      "language": "text"
+    },
+    "scope": "blocks[:<document id>]"
   }
 ]

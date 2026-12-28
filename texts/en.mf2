@@ -2,8 +2,6 @@
 # Source of truth; `fs-release pack-texts` packs it.
 document = Document
 document.name = Name
-document.media-type = Media type
-document.content = Text
 document.updated = Changed
 document.cmd.list = List documents
 document.cmd.get = Open document
