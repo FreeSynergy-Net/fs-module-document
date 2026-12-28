@@ -1,7 +1,7 @@
 # Source of the Document module's catalog (`fs-blueprint commands`): the Document kind as DATA on the object layer (the type of fs-writers).
 # DRAFT, sheet only (26.12.2026, AI help: Claude Sonnet 5.5): modelled on the sheet of the Task module; no Rust, no old crate: the object host
 # serves it, the program fs-writers shows it. Content is CommonMark; the author is the person who made the document.
-# The kind `Document` is a container of ORDERED OWNED BLOCKS (kind `Block`), each block with its own text object (cut "document as ordered owned blocks").
+# The kind `Writing` (the kind name `Document` is the released base kind of fs-types: the gate `type-exists` refuses it as a new object) is a container of ORDERED OWNED BLOCKS (kind `Block`), each block with its own text object (cut "document as ordered owned blocks").
 # DECLARES NO NATIVES: declared = handled by the host's record words (create, update, delete) plus the generic sets below.
 module = "document"
 contract = "document"
@@ -18,12 +18,12 @@ requires = [{ "module" = "person", "required" = true, "at_least" = "0.7.0" }]
 
 # ---- The container shape (cut "document as ordered owned blocks", 28.12.2026) --------------------------------------------------------------------
 # The record `Writing` (one multiline `content`) is replaced by this container (rule 3, pre-V1, no migration).
-# `Document` extends CreativeWork (name, description, language, licence, date, author come from the parent; nothing is copied here).
+# `Writing` extends CreativeWork (name, description, language, licence, date, author come from the parent; nothing is copied here).
 [[kinds]]
 kind = "document"
 ai_access = "no"
 sees = { via = "author" }
-object = "Document"
+object = "Writing"
 extends = ["CreativeWork"]
 names = "name"
 label = "document.document"

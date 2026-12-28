@@ -2,9 +2,9 @@
   {
     "name": "rows",
     "version": "1.0.0",
-    "type": "Document",
+    "type": "Writing",
     "map": {
-      "items": "Document",
+      "items": "Writing",
       "label": "name",
       "columns": [
         "updated"
@@ -18,9 +18,9 @@
   {
     "name": "single-record",
     "version": "1.2.0",
-    "type": "Document",
+    "type": "Writing",
     "map": {
-      "item": "Document",
+      "item": "Writing",
       "label": "name"
     },
     "fields": {
