@@ -44,3 +44,40 @@ field = [
   { name = "author", basic = "reference", target = "Person", read_only = true, label = "document.author" },
   { name = "labels", basic = "text", multiple = true, label = "document.labels" },
 ]
+
+# ---- The container shape (cut "document as ordered owned blocks", 28.12.2026) --------------------------------------------------------------------
+# DRAFT next to the record above: `Writing` is REPLACED by `Document` once the cut is accepted (card in CHECKLIST.md); then its samples, forms and words move.
+# `Document` extends CreativeWork (name, description, language, licence, date, author come from the parent; nothing is copied here).
+[[kinds]]
+kind = "document"
+ai_access = "no"
+sees = { via = "author" }
+object = "Document"
+extends = ["CreativeWork"]
+names = "name"
+label = "document.document"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "document.ask.delete" },
+]
+field = [
+  { name = "labels", basic = "keywords", label = "document.labels" },
+  # the ordered owned blocks: the order is the host's (container protocol), never a field here
+  { name = "blocks", basic = "reference", target = "Block", multiple = true, owned = true, label = "document.blocks" },
+]
+
+# A block: one owned part of ONE document, written with it (no write words of its own). The prose of a block is a text object of the text family.
+[[kinds]]
+kind = "block"
+sees = [{ "via" = "owner" }]
+object = "Block"
+names = "type"
+label = "document.block"
+sets = []
+field = [
+  { name = "type", basic = "choice", choices = ["paragraph", "heading", "quote", "code", "rule"], required = true, label = "document.block.type" },
+  { name = "level", basic = "whole", label = "document.block.level" },
+  { name = "language", basic = "language", label = "document.block.language" },
+  # the text of the block: an OWNED reference to a text object (kind name set by the text family; a card until then)
+  { name = "text", basic = "reference", target = "Text", owned = true, label = "document.block.text" },
+]
