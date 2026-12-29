@@ -2,9 +2,13 @@
 
 Version = tag.
 
-## Unreleased
+## 0.1.0 - 30.12.2026
+
+BREAKING: the module changes its shape; there is NO migration (the program fs-writers moves in the same wave; nothing of the old service is kept usable).
 
 - (written with AI help, Claude Sonnet 5.5) The module is data only: the sheet `commands.toml` (kind `documents`, record `Writing`), `samples.toml` and the texts. The old library crates (`fs-document-module`, `fs-document-service`, `fs-document-store`), the hand-written `catalog/commands.json`, the Cargo files and the Rust gates are removed in the same head (the catalog is made from the sheet by `fs-blueprint commands`); the object host serves the module.
+- The word `update` needs the revision the person saw (`expect = "required"`): a record changed since is refused and nothing is written, so a save never overwrites a newer text.
+- The old package `fs-document-service` (0.0.1) is obsolete; this package replaces it.
 
 ## 0.0.1 - 15.12.2026
 
