@@ -28,10 +28,15 @@ extends = ["CreativeWork"]
 names = "name"
 label = "document.document"
 sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+# create, update and delete are the person's own acts (a bot seat does not write a document); delete needs the revision the person saw (tighten-only)
 words = [
+  { word = "create", human_only = true },
+  { word = "update", human_only = true },
   { word = "delete", human_only = true, expect = "required", ask = "document.ask.delete" },
 ]
 field = [
+  # the person who made it: inherited from CreativeWork and made read only here, stamped from the initiator (the door's stamp); an update can never set it, so it cannot move the document into someone else's sight or fake authorship
+  { name = "author", basic = "reference", target = "Person", read_only = true, stamped = "initiator", label = "document.author" },
   { name = "labels", basic = "keywords", label = "document.labels" },
   # the ordered owned blocks: the order is the host's (container protocol), never a field here
   { name = "blocks", basic = "reference", target = "Block", multiple = true, owned = true, label = "document.blocks" },
