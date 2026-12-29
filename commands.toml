@@ -28,10 +28,10 @@ forms = ["documents@1.0.0"]
 names = "name"
 label = "document.document"
 sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
-# delete is the person's act and needs the revision the person saw (tighten-only); create and update are the person's own too
+# update and delete are the person's acts and need the revision the person saw (tighten-only: a changed record answers the named refusal and nothing is written, so a save never overwrites a newer text); create is the person's own too
 words = [
   { word = "create", human_only = true },
-  { word = "update", human_only = true },
+  { word = "update", human_only = true, expect = "required" },
   { word = "delete", human_only = true, expect = "required", ask = "document.ask.delete" },
 ]
 field = [
