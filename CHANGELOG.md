@@ -2,7 +2,9 @@
 
 Version = tag.
 
-## 0.1.0 - 30.12.2026
+## 0.1.0
+
+Released 30.12.2026.
 
 BREAKING: the module changes its shape; there is NO migration (the program fs-writers moves in the same wave; nothing of the old service is kept usable).
 

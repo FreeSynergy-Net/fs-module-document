@@ -20,7 +20,7 @@ jobs:
       id-token: write
       attestations: write
       packages: write
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@7ace83d72dd569f77f8f7bbc8b754a4fbe8265f5
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@f40a552bbc3069c587d1866bb2b0dd122070e0cc
     with:
       kind: module                   # a sheet module: root commands.toml + metainfo.xml, no Cargo, no binaries (module data mode)
       # binaries stays EMPTY
